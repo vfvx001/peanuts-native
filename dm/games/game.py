@@ -248,6 +248,8 @@ def header(g):
     if nce not in ('on', 'off'): sys.exit(f'{g.id}: nvn_ctl_event must be on or off: {nce}')   # PEANUTS
     sps = g.get('saber_pak', 'off')   # PEANUTS: shader_split.py: Saber's paks (stored members sized past their file size; .sdc shader caches): on / off
     if sps not in ('on', 'off'): sys.exit(f'{g.id}: saber_pak must be on or off: {sps}')   # PEANUTS
+    an = g.get('audren_nowait', 'off')   # the audio renderer's update never waits for the render thread (hle_audren.c; Kynseed's per-frame updates): on / off
+    if an not in ('on', 'off'): sys.exit(f'{g.id}: audren_nowait must be on or off: {an}')
     sbg = g.get('sb_gw', 'off')   # PEANUTS: Android: a sized storage buffer's stores count as pending writes for buffer textures (vka_draw.c stage_writes, vka_tbuf.h vka_tbuf_sb_tb): the replay's default for every game now, so `on` changes nothing; read only so profiles that still set it build (profile.bin keeps the field)
     if sbg != 'on' and g.values('sb_gw'): sys.exit(f"{g.id}: sb_gw is on for every game (DM_VK_SB_GW=0 turns it off for a diagnostic run): only `on` is read, and it changes nothing: {sbg}")   # PEANUTS
     mfb = g.get('mem_fileback', 'on')   # Android: file-backed pools' default (vka_mem.c fb_kinds; DM_MEM_FILEBACK overrides): off for a game that makes and finalizes shader-code pools all the time
@@ -472,6 +474,7 @@ def header(g):
          f'#define DM_GAME_PUSH_DESC_QCOM_OLD_OFF {int(pdq == "off")}',   # PEANUTS: push_desc_qcom_old (0 = push descriptors on, as on every other driver)
          f'#define DM_GAME_ZERO_WHITE_LO {int(zwl)}', f'#define DM_GAME_ZERO_WHITE_HI {int(zwh)}',   # PEANUTS: zero_white_lo / _hi (0 = none)
          f'#define DM_GAME_NVN_CTL_EVENT {int(nce == "on")}',   # PEANUTS: nvn_ctl_event (0 = no control-memory event, as before)
+         f'#define DM_GAME_AUDREN_NOWAIT {int(an == "on")}',   # PEANUTS
          f'#define DM_GAME_SB_GW {int(sbg == "on")}',   # PEANUTS: sb_gw as written (the replay no longer reads it: vka_draw.c stage_writes)
          f'#define DM_GAME_MEM_FILEBACK {int(mfb == "on")}',
          f'#define DM_GAME_POOL_GIVEBACK_ASYNC {int(pgb == "async")}',

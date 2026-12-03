@@ -193,6 +193,8 @@ SWITCH_BINDING = [
      'why': "SnowRunner's terrain ambient scale reads textures nothing in the replay writes; the real content on hardware is not known, so this is a stand-in, set per title"}),
     ('zero_white_hi', '', {'what': "the upper width of that range", 'now': 'game', 'goal': 'game', 'purpose': 'rendering',   # PEANUTS
      'why': "as zero_white_lo"}),
+    ('audren_nowait', 'on', {'what': 'audio renderer updates that never wait for the render thread', 'now': 'game', 'goal': 'host', 'purpose': 'runtime',   # PEANUTS
+     'why': "the waits pace games that loop on updates (DRAGON QUEST XI S) and stall one that calls them hundreds of times a second as a cheap call: a rule that tells the two apart, such as the call rate, would make it unnecessary"}),
     ('sb_gw', 'on', {'what': "a sized storage buffer's stores counted as pending writes for buffer textures", 'now': 'game', 'goal': 'host', 'purpose': 'rendering',   # PEANUTS: #936
      'why': "the replay's default for every game (DM_VK_SB_GW, default 1), so the key changes nothing and the profiles that set it drop it"}),
     ('tbuf_copy', 'off', {'what': 'aligned read-only texel buffers viewed in place instead of copied per submission', 'now': 'game', 'goal': 'host', 'purpose': 'frame rate',   # PEANUTS
