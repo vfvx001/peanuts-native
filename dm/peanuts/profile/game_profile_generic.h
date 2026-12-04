@@ -75,6 +75,8 @@
 #define DM_GAME_PUSH_DESC_QCOM_OLD_OFF (g_profile.push_desc_qcom_old_off)   // game.tsv push_desc_qcom_old off (vka_pso.c layout_slow)
 #define DM_GAME_AVC_LOW_LATENCY (g_profile.avc_low_latency)   // PEANUTS: game.tsv avc_low_latency (movie_avc_android.c)
 #define DM_GAME_MOVIE_NV12_COLORSPACE ((int)g_profile.movie_nv12_colorspace)   // PEANUTS: game.tsv movie_nv12_colorspace (hle_movie.c)
+#define DM_GAME_ZERO_WHITE_LO (g_profile.zero_white_lo)   // PEANUTS: game.tsv zero_white_lo (vka_tex.c img_first_use)
+#define DM_GAME_ZERO_WHITE_HI (g_profile.zero_white_hi)   // PEANUTS: game.tsv zero_white_hi (vka_tex.c img_first_use)
 #define DM_GAME_SB_GW (g_profile.sb_gw)   // PEANUTS: game.tsv sb_gw on (vka_draw.c stage_writes)
 #define DM_GAME_IMAGE_RAW32 (g_profile.image_raw32)   // PEANUTS: profile image_raw32 (vka_tex.c id_view)
 #define DM_GAME_TBUF_COPY_OFF (g_profile.tbuf_copy_off)   // PEANUTS: game.tsv tbuf_copy off (vka_draw.c tbuf_view)
