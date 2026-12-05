@@ -356,6 +356,9 @@ EXPECTED = {
     '0100BA0003EEA000': ('PICROSS S', 'target', '-', 'own', 'own', 'own', '60', '-'),
     '0100C250115DC000': ('PICROSS S4', 'target', '-', 'own', 'own', 'own', '60', '-'),
     '010025901432A000': ('PICROSS S6', 'target', '-', 'own', 'own', 'own', '60', '-'),
+    # personal branch only: not on the official release list
+    '0100783020A1A000': ('Kynseed', 'target', '-', 'own', 'own', 'own', '60', '-'),
+    '0100FBD013AB6000': ('SnowRunner', 'limit', '-', 'own,60,30', 'own,60,30', 'own,60,30', '-', '-'),
     # PEANUTS: five more games on the 0.1.10 release list (2026-12-01)
     '010079200D330000': ('PICROSS S3', 'target', '-', 'own', 'own', 'own', '60', '-'),
     '01009B2016104000': ('PICROSS S7', 'target', '-', 'own', 'own', 'own', '60', '-'),
