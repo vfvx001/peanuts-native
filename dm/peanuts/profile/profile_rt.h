@@ -111,6 +111,7 @@ typedef struct {
     uint32_t pool_giveback_async;   // game.tsv pool_giveback async (vka_mem.c giveback_async)
     uint32_t zero_white_lo;   // PEANUTS: game.tsv zero_white_lo (vka_tex.c img_first_use)
     uint32_t zero_white_hi;   // PEANUTS: game.tsv zero_white_hi (vka_tex.c img_first_use)
+    uint32_t nvn_ctl_event;   // PEANUTS: game.tsv nvn_ctl_event on (hle_nvn.c)
 // END GENERATED: struct-fields
 } dm_game_profile_t;
 

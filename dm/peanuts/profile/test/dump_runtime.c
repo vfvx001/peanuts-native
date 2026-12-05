@@ -63,6 +63,7 @@ int main(int argc, char **argv) {
     printf("movie_nv12_colorspace=%d\n", (int)p->movie_nv12_colorspace);
     printf("zero_white_lo=%d\n", (int)p->zero_white_lo);
     printf("zero_white_hi=%d\n", (int)p->zero_white_hi);
+    printf("nvn_ctl_event=%d\n", (int)p->nvn_ctl_event);
     printf("sb_gw=%d\n", (int)p->sb_gw);
     printf("image_raw32=%d\n", (int)p->image_raw32);
     printf("tbuf_copy_off=%d\n", (int)p->tbuf_copy_off);

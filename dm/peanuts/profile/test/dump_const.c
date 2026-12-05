@@ -59,6 +59,7 @@ int main(void) {
     printf("movie_nv12_colorspace=%d\n", (int)DM_GAME_MOVIE_NV12_COLORSPACE);
     printf("zero_white_lo=%d\n", (int)DM_GAME_ZERO_WHITE_LO);
     printf("zero_white_hi=%d\n", (int)DM_GAME_ZERO_WHITE_HI);
+    printf("nvn_ctl_event=%d\n", (int)DM_GAME_NVN_CTL_EVENT);
     printf("sb_gw=%d\n", (int)DM_GAME_SB_GW);
     printf("image_raw32=%d\n", (int)DM_GAME_IMAGE_RAW32);
     printf("tbuf_copy_off=%d\n", (int)DM_GAME_TBUF_COPY_OFF);
