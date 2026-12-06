@@ -17,13 +17,14 @@ DROPPED = (   # (pattern, reason)
     ('dm/host/android/mkw_wide.c', 'Mario Kart World (Switch 2) aspect gates, OBS_MKW_WIDE'),
     ('dm/host/android/oot_wide.c', 'Ocarina of Time (Switch 2 profile 0400486024DEC000) aspect gates, OBS_OOT_WIDE'),
     ('dm/host/android/mtf_size.c', 'Mario Tennis Fever (Switch 2) scene size gate, OBS_MTF_SIZE'),
-    ('dm/host/android/pkp_aspect.c', 'Pokopia (Switch 2) camera gates, OBS_PKP_*'),
     ('dm/host/tests/t_dkb_wide.c', 'test of dkb_wide.c'),
     ('dm/host/tests/t_mkw_wide.c', 'test of mkw_wide.c'),
     ('dm/host/tests/t_oot_wide.c', 'test of oot_wide.c'),
     ('dm/host/tests/t_mtf_size.c', 'test of mtf_size.c'),
-    ('dm/host/tests/t_pkp_aspect.c', 'test of pkp_aspect.c'),
 )
+
+
+KEPT = ('dm/games/0400A3A01EE4C000/*',)   # Pokopia (Switch 2) restored by the owner, 2026-12-06
 
 
 def patterns():
@@ -37,6 +38,7 @@ def dropped(path):
         try: p = p.resolve().relative_to(REPO)
         except ValueError: return False
     s = p.as_posix()
+    if any(fnmatchcase(s, pat) for pat in KEPT): return False
     return any(fnmatchcase(s, pat) for pat in patterns())
 
 

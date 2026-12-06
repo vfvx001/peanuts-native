@@ -356,6 +356,7 @@ EXPECTED = {
     # personal branch only: not on the official release list
     '0100783020A1A000': ('Kynseed', 'target', '-', 'own,60,30,20,15', 'own,60,30,20,15', 'own,60,30,20,15', '60', '-'),
     '0100FBD013AB6000': ('SnowRunner', 'limit', '-', 'own,60,30', 'own,60,30', 'own,60,30', '-', '-'),
+    '0400A3A01EE4C000': ('Pokemon Pokopia', 'limit', '-', 'own,60,45,40,30,20', 'own,60,45,40,30,20', 'own,60,45,40,30,20', '-', '-'),
     # PEANUTS: five more games on the 0.1.10 release list (2026-12-01)
     '010079200D330000': ('PICROSS S3', 'target', '-', 'own,60,30,20,15', 'own,60,30,20,15', 'own,60,30,20,15', '60', '-'),
     '01009B2016104000': ('PICROSS S7', 'target', '-', 'own,60,30,20,15', 'own,60,30,20,15', 'own,60,30,20,15', '60', '-'),
