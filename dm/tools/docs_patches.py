@@ -335,6 +335,7 @@ PATCH_LEDGER = [   # (title ID, the BINDING entry's 'what', entry {'class', 'why
     ('0100D7000C2C6000', 'ThreadedStreamBuffer rule check: 94 loads', {'class': 'enhance', 'why': _TSB_CHECK + ' (94 in main 1.2)'}),
     ('0100ECD018EBE000', 'frame step floor 2 → 1 vsync, and its frame step', {'class': 'enhance', 'why': '60 fps: the console runs it at 30'}),
     ('0100F2C0115B6000', '60 fps frame step and render scale', {'class': 'enhance', 'why': '60 fps and a render scale choice'}),
+    ('0400A3A01EE4C000', 'Pokopia camera aspect hooks in main v2.0.1', {'class': 'enhance', 'why': "a wider view for a handheld screen (opt-in, DM_PKP_ASPECT), not a repair; personal branch only"}),
 ]
 
 
