@@ -503,6 +503,7 @@ check and the upstream edit list are gone with it.
   takes the corner's side margin on the right side (`Hud.margins`, one hook in `Overlay.Block.draw`). Players who never picked a style keep the table (igawa6, landing #538: the pill is a choice, not the default). The build tag is off by default under the pill (`Hud.tagOn`,
   used by `GameActivity` in two marked lines; a player's own switch wins, and only the Full preset turns it on there).
   Tests: `t_android_ovl`, `t_peanuts_graph`, `dm/tools/tests/test_android_hud.py` (`test_pill`).
+- 2026-12-06 (Pokopia restored, owner): `dm/games/0400A3A01EE4C000`, `dm/host/android/pkp_aspect.c` and `t_pkp_aspect.c` brought back from `5089fa48^` (OBS 28-30 in `dm.h`, test rule in `dm/host/tests/Makefile`, `KEPT` in `peanuts/scripts/dropped.py`); the other Switch 2 profiles stay dropped. The update 655360 .nup's main / subsdk0 / sdk build IDs match the profile's. Checked: `t_pkp_aspect` 14 cases, the profile / patches / games tests. NOT yet run on a device with this tree.
 - 2026-11-26 (Switch 1 only, owner): the 19 Switch 2 profiles (`dm/games/04*`) and the host gates only they used (`dkb_wide.c`, `mkw_wide.c`,
   `oot_wide.c`, `mtf_size.c`, `pkp_aspect.c`, their tests and `OBS_*` rows) are removed; `nxGames` (the default APK's games) is
   `peanuts/release-titles.txt` with Breath of the Wild first. `peanuts/scripts/dropped.py` lists them. Tests that read those profiles use Switch 1 profiles or
