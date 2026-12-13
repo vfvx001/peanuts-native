@@ -242,6 +242,12 @@ def header(g):
     if spa not in ('', 'on', 'off'): sys.exit(f'{g.id}: sparse_plain_all must be on or off: {spa}')
     pdq = g.get('push_desc_qcom_old', 'on')   # PEANUTS: Android, Qualcomm's driver before 512.800: draw / compute layouts with push descriptors (vka_pso.c layout_slow; DM_VK_PUSH_DESC overrides): on / off
     if pdq not in ('on', 'off'): sys.exit(f'{g.id}: push_desc_qcom_old must be on or off: {pdq}')   # PEANUTS
+    zwl, zwh = g.get('zero_white_lo', '0'), g.get('zero_white_hi', '0')   # PEANUTS: a GPU-content colour texture whose width is zwl..zwh starts white, not zero (vka_tex.c img_first_use; DM_VK_ZERO_WHITE overrides). 0 0 = not set
+    if not (zwl.isdigit() and zwh.isdigit()) or (int(zwl) or int(zwh)) and not 1 <= int(zwl) <= int(zwh) <= 16384: sys.exit(f'{g.id}: zero_white_lo and zero_white_hi must both be 0 (not set) or 1 <= lo <= hi <= 16384: {zwl} {zwh}')   # PEANUTS
+    nce = g.get('nvn_ctl_event', 'off')   # PEANUTS: NVN: a command buffer with a callback and no control memory gets the out-of-control-memory event at BeginRecording (hle_nvn.c): on / off
+    if nce not in ('on', 'off'): sys.exit(f'{g.id}: nvn_ctl_event must be on or off: {nce}')   # PEANUTS
+    sps = g.get('saber_pak', 'off')   # PEANUTS: shader_split.py: Saber's paks (stored members sized past their file size; .sdc shader caches): on / off
+    if sps not in ('on', 'off'): sys.exit(f'{g.id}: saber_pak must be on or off: {sps}')   # PEANUTS
     sbg = g.get('sb_gw', 'off')   # PEANUTS: Android: a sized storage buffer's stores count as pending writes for buffer textures (vka_draw.c stage_writes, vka_tbuf.h vka_tbuf_sb_tb): the replay's default for every game now, so `on` changes nothing; read only so profiles that still set it build (profile.bin keeps the field)
     if sbg != 'on' and g.values('sb_gw'): sys.exit(f"{g.id}: sb_gw is on for every game (DM_VK_SB_GW=0 turns it off for a diagnostic run): only `on` is read, and it changes nothing: {sbg}")   # PEANUTS
     mfb = g.get('mem_fileback', 'on')   # Android: file-backed pools' default (vka_mem.c fb_kinds; DM_MEM_FILEBACK overrides): off for a game that makes and finalizes shader-code pools all the time
@@ -464,6 +470,8 @@ def header(g):
          f'#define DM_GAME_MOVIE_NV12_COLORSPACE {int(mncs)}',   # PEANUTS
          f'#define DM_GAME_SPARSE_PLAIN_ALL {SPARSE_PLAIN_VALUE[spa]}',   # PEANUTS: vka_sparse_plain.h: 0 not set (the replay's default, on), 1 on, 2 off
          f'#define DM_GAME_PUSH_DESC_QCOM_OLD_OFF {int(pdq == "off")}',   # PEANUTS: push_desc_qcom_old (0 = push descriptors on, as on every other driver)
+         f'#define DM_GAME_ZERO_WHITE_LO {int(zwl)}', f'#define DM_GAME_ZERO_WHITE_HI {int(zwh)}',   # PEANUTS: zero_white_lo / _hi (0 = none)
+         f'#define DM_GAME_NVN_CTL_EVENT {int(nce == "on")}',   # PEANUTS: nvn_ctl_event (0 = no control-memory event, as before)
          f'#define DM_GAME_SB_GW {int(sbg == "on")}',   # PEANUTS: sb_gw as written (the replay no longer reads it: vka_draw.c stage_writes)
          f'#define DM_GAME_MEM_FILEBACK {int(mfb == "on")}',
          f'#define DM_GAME_POOL_GIVEBACK_ASYNC {int(pgb == "async")}',

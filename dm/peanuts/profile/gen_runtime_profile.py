@@ -49,6 +49,8 @@ SCALAR = {
     'NDRS_CTL': ('ndrs_ctl', 'int'), 'PUSH_DESC_QCOM_OLD_OFF': ('push_desc_qcom_old_off', 'int'),
     'AVC_LOW_LATENCY': ('avc_low_latency', 'int'),   # PEANUTS: movie_avc_android.c (game.tsv avc_low_latency)
     'MOVIE_NV12_COLORSPACE': ('movie_nv12_colorspace', 'int'),   # PEANUTS: hle_movie.c (game.tsv movie_nv12_colorspace)
+    'ZERO_WHITE_LO': ('zero_white_lo', 'int'), 'ZERO_WHITE_HI': ('zero_white_hi', 'int'),   # PEANUTS: vka_tex.c img_first_use (game.tsv zero_white_lo / zero_white_hi)
+    'NVN_CTL_EVENT': ('nvn_ctl_event', 'int'),   # PEANUTS: hle_nvn.c (game.tsv nvn_ctl_event)
     'SB_GW': ('sb_gw', 'int'),   # PEANUTS: vka_draw.c stage_writes (game.tsv sb_gw)
     'IMAGE_RAW32': ('image_raw32', 'int'),   # PEANUTS: vka_tex.c id_view (game.tsv image_raw32)
     'TBUF_COPY_OFF': ('tbuf_copy_off', 'int'),   # PEANUTS: vka_draw.c tbuf_view (game.tsv tbuf_copy)
@@ -105,6 +107,9 @@ LAYOUT = [
     ('depth_mode', 'u32'),   # PEANUTS
     ('mem_fileback', 'u32'),
     ('pool_giveback_async', 'u32'),
+    ('zero_white_lo', 'u32'),   # PEANUTS
+    ('zero_white_hi', 'u32'),   # PEANUTS
+    ('nvn_ctl_event', 'u32'),   # PEANUTS
 ]
 
 
@@ -415,6 +420,9 @@ FIELD_NOTES = {
     'avc_low_latency': 'PEANUTS: game.tsv avc_low_latency (movie_avc_android.c)',
     'movie_nv12_colorspace': 'PEANUTS: game.tsv movie_nv12_colorspace (hle_movie.c)',
     'sb_gw': 'PEANUTS: game.tsv sb_gw on (vka_draw.c stage_writes)',
+    'zero_white_lo': 'PEANUTS: game.tsv zero_white_lo (vka_tex.c img_first_use)',
+    'zero_white_hi': 'PEANUTS: game.tsv zero_white_hi (vka_tex.c img_first_use)',
+    'nvn_ctl_event': 'PEANUTS: game.tsv nvn_ctl_event on (hle_nvn.c)',
     'image_raw32': 'PEANUTS: profile image_raw32 (vka_tex.c id_view)',
     'tbuf_copy_off': 'PEANUTS: game.tsv tbuf_copy off (vka_draw.c tbuf_view)',
     'sparse_plain_all': "PEANUTS: profile sparse_plain_all: 0 not set (the replay's default, on), 1 on, 2 off (vka_sparse_plain.h; vka_tex.c storage_mode / vka_tex_mirror_mip)",

@@ -185,6 +185,14 @@ SWITCH_BINDING = [
      'why': 'as tex_flush_upload, for pools the CPU writes without a flush (texture follow takes these at their first use for every game on Android)'}),
     ('push_desc_qcom_old', 'off', {'what': "draw and compute layouts without push descriptors on Qualcomm's driver before 512.800", 'now': 'game', 'goal': 'host', 'purpose': 'rendering',   # PEANUTS: #888, #907
      'why': "a rule of the driver now serves every game on those drivers: descriptor writes one thread at a time (DM_VK_DESC_LOCK), push descriptors kept; the key still forces descriptor sets there (about 45 % more replay CPU in Breath of the Wild on 512.676), so the profiles that set it drop it"}),
+    ('saber_pak', 'on', {'what': "Saber paks (stored members sized past their file size) and their .sdc shader caches read by the shader tools", 'now': 'game', 'goal': 'host', 'purpose': 'shaders',   # PEANUTS
+     'why': "a tool-side reader, not run on the device; kept behind a key so the Star Fox path stays as it was until another Saber title is checked"}),
+    ('nvn_ctl_event', 'on', {'what': "a command buffer with a callback and no control memory gets the out-of-control-memory event at its first BeginRecording", 'now': 'game', 'goal': 'host', 'purpose': 'compatibility',   # PEANUTS
+     'why': "SnowRunner's wrapper pushes a control block on that event and reads it back after the first submit; the host never sent it. True of any title with such a wrapper, not yet checked on another"}),
+    ('zero_white_lo', '', {'what': "a GPU-content colour texture of this width range starts white instead of zero", 'now': 'game', 'goal': 'game', 'purpose': 'rendering',   # PEANUTS
+     'why': "SnowRunner's terrain ambient scale reads textures nothing in the replay writes; the real content on hardware is not known, so this is a stand-in, set per title"}),
+    ('zero_white_hi', '', {'what': "the upper width of that range", 'now': 'game', 'goal': 'game', 'purpose': 'rendering',   # PEANUTS
+     'why': "as zero_white_lo"}),
     ('sb_gw', 'on', {'what': "a sized storage buffer's stores counted as pending writes for buffer textures", 'now': 'game', 'goal': 'host', 'purpose': 'rendering',   # PEANUTS: #936
      'why': "the replay's default for every game (DM_VK_SB_GW, default 1), so the key changes nothing and the profiles that set it drop it"}),
     ('tbuf_copy', 'off', {'what': 'aligned read-only texel buffers viewed in place instead of copied per submission', 'now': 'game', 'goal': 'host', 'purpose': 'frame rate',   # PEANUTS
