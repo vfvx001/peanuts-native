@@ -631,6 +631,7 @@ DM_VK_WORKER_FRAMES	developer	Memory			text			both
 DM_VK_XFB	developer	Graphics			text			both						
 DM_VK_XP_TS	developer	Diagnostics			text			both						
 DM_VK_ZEROLOG	developer	Diagnostics			text			both						
+DM_VK_ZERO_WHITE	developer	Diagnostics			text			both						
 DM_VK_ZLOG	developer	Diagnostics			text			both						
 DM_VK_ZSHARE	developer	Graphics			text			both						
 DM_VK_ZSHARE_MAX_MB	developer	Graphics			text		No limit with Turnip, 32 MiB with other drivers	both						
