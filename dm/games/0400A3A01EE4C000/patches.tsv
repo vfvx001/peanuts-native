@@ -1,0 +1,7 @@
+format	1
+# Pokemon Pokopia (0400A3A01EE4C000), personal branch only: the 2.0.1 camera-only opt-in, exact main NSO build. The observation gates execute their original instruction and call back into
+# dm/host/android/pkp_aspect.c (OBS_PKP_* 28-30); without DM_PKP_ASPECT the callbacks change nothing. UI layout / canvas are not part of it.
+obs	76a489f3bd3642fa5e18bd83d32c98ba	0x8cc128	0x1c	398dc273	scene camera enters render view; x20 camera
+obs	76a489f3bd3642fa5e18bd83d32c98ba	0x1f12130	0x1d	aa0003f3	projection builder entry; x0 camera
+obs	76a489f3bd3642fa5e18bd83d32c98ba	0x1f12354	0x1e	6d4123e9	perspective projection exit; x19 camera
+binding	what=Pokopia camera aspect hooks in main v2.0.1	now=build	goal=game	purpose=rendering	checked=main 76a489f3bd3642fa5e18bd83d32c98ba (Fold 7 observation, 2026-11-11)	why=camera layout/offsets are specific to this exact game build	blocked=future game builds require exact offset and original-word validation
