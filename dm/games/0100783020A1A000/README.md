@@ -28,7 +28,7 @@ The profile is the survey's guess ([`game.tsv`](game.tsv)); no value has been me
 ## Files and shaders
 
 - RomFS: 3,576 files, 0.67 GB: `Audio/SFX` (1,149 `.wav`), `Data/*` (maps, text, routines, cutscenes), `Graphics/*` (263 PNG), and 42 `.xnb` files in `Content`.
-- **Current:** `shader_split.py` found 101 shaders (58 pixel, 43 vertex): 37 from the 31 MGFX effects in `Content/*.xnb`, 64 from MGFX effects in `main`. 86 variation pairs, no `[RED]` line. The effects are MGFX **version 10**, which the reader did not handle: [MGFX version 10 effects](../../../peanuts-docs/reference/shaders.md#mgfx-version-10-effects-monogame-382).
+- **Current:** `shader_split.py` found 101 shaders (58 pixel, 43 vertex): 37 from the 31 MGFX effects in `Content/*.xnb`, 64 from MGFX effects in `main`. 86 variation pairs, no `[RED]` line. The effects are MGFX **version 10**, which the reader did not handle: [MGFX version 10 effects](../../../peanuts-docs/reference/shaders.md#mgfx-version-10-effects-monogame-381).
 - The 11 other `.xnb` files in `Content` are sprite fonts, not effects.
 - Not yet checked: that every shader decodes in the host (bindings, SDK 19 object sizes), and the pairing of the single-stage programs (43 vertex shaders paired with a cover of 2 pixel shaders).
 
@@ -43,7 +43,7 @@ From the survey, before any rewrite:
 
 General mechanisms first needed here; each applies to every game:
 
-- **MGFX version 10** effects (u32 counts and shader indices): [MGFX version 10 effects](../../../peanuts-docs/reference/shaders.md#mgfx-version-10-effects-monogame-382).
+- **MGFX version 10** effects (u32 counts and shader indices): [MGFX version 10 effects](../../../peanuts-docs/reference/shaders.md#mgfx-version-10-effects-monogame-381).
 
 ## Open
 

@@ -231,7 +231,7 @@ EXPECTED = {
     '0100AD80208A8000': ('Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles 2', 'limit', '-', 'own,60,45,40,30,20', 'own,90,60,45,40,30,20', 'own,120,90,60,45,40,30,20', '-', 'high'),
     '0100B63016916000': ('My Time at Sandrock', 'limit', '-', 'own,60,45,40,30,20', 'own,90,60,45,40,30,20', 'own,120,90,60,45,40,30,20', '-', 'high'),
     '0100B8E016F76000': ('NieR:Automata The End of YoRHa Edition (Asian release)', 'limit', '-', 'own,60,45,40,30', 'own,60,45,40,30', 'own,60,45,40,30', '-', '-'),
-    '0100BA4026E94000': ("Castlevania: Belmont's Curse", 'target', '-', 'own', 'own', 'own', '60', '-'),
+    '0100BA4026E94000': ("Castlevania: Belmont's Curse", 'limit', '-', 'own,60,45,40,30', 'own,60,45,40,30', 'own,60,45,40,30', '-', '-'),   # PEANUTS: fps_limit 60, fps_limit_min 30
     '0100C2901153C000': ('Yoru, Tomosu', 'target', '-', 'own', 'own', 'own', '60', '-'),
     '0100C49025D3E000': ('EA Sports FC 27', 'target', '-', 'own,60,45,40,30,20,15', 'own,60,45,40,30,20,15', 'own,60,45,40,30,20,15', 'profile 30', '-'),
     '0100C510166F0000': ('Chained Echoes', 'target', '-', 'own', 'own', 'own', '60', '-'),
@@ -357,6 +357,7 @@ EXPECTED = {
     '0100C250115DC000': ('PICROSS S4', 'target', '-', 'own', 'own', 'own', '60', '-'),
     '010025901432A000': ('PICROSS S6', 'target', '-', 'own', 'own', 'own', '60', '-'),
     # personal branch only: not on the official release list
+    '0100254027E50000': ('Village in the Shade', 'target', '-', 'own', 'own', 'own', '60', '-'),
     '0100783020A1A000': ('Kynseed', 'target', '-', 'own', 'own', 'own', '60', '-'),
     '0100FBD013AB6000': ('SnowRunner', 'limit', '-', 'own,60,30', 'own,60,30', 'own,60,30', '-', '-'),
     '0400A3A01EE4C000': ('Pokemon Pokopia', 'limit', '-', 'own,60,45,40,30,20', 'own,60,45,40,30,20', 'own,60,45,40,30,20', '-', '-'),
