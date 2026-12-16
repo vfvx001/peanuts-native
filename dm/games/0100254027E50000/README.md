@@ -39,6 +39,12 @@ Both builds share the SDK module. The personal build packages 1.3.1. The base bu
 | `mem_reserve 0x100000000`, `mem_alias 0x10000000`, `sys_resource 0x0` (stack and app pool at the defaults) | `game.tsv` | the survey's guess (`dm/games/profile_guess.py`), and it holds: the game has no virtual address memory and sets a 3.11 GB heap once (`[mem] heap 3.11 GB (heap region 3.25 GB)`), inside the 4 GB guest block (heap at +0x30000000, alias and stack regions 256 MB each). The 44-minute Turnip run peaked at a 2.36 GiB footprint |
 | `shader_groups /data/=data /.nrr/=nrr` | `game.tsv` | the personal scan groups the data archives separately from the engine |
 
+## Preparing one version on Android
+
+The profile covers 1.0.0 and 1.3.1. Separate full scans found 1,116 shaders in 1.0.0 and 1,112 in 1.3.1. The update drops four vertex shaders and adds none. Their map rows have no version prefix because they first appear in the base. Without `shader_optional.tsv`, Prepare treats an update-only scan as incomplete.
+
+The optional table lists exactly those four base-only keys. Keep them in the shared map and pairs for 1.0.0. Recheck the difference between independent scans when adding a build.
+
 ## Personal build verification before the merge
 
 Retroid Pocket 6, 2026-12-16, Peanuts Native personal, PurpleVK 26.3.0-devel (git-62ac221a33) only. The log confirms the 1.3.1 pack and update match. It reached frame 5,700 before a user stop with no crash recorded. The 300-frame window ending at frame 5,400 showed zero drops and a 16.56 ms p99 on-screen interval (about 60 fps at the prompt).
