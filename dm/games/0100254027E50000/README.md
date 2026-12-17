@@ -60,6 +60,13 @@ Scanning both builds found 1,116 shaders (165 vertex, 734 pixel, 215 compute and
 - Fast Prepare: `shader_files.tsv` lists the 3 files a full split found shaders in (`NmplDLL.nro`, `data/fairy_1_00.dat`, `data/shader_1_00.dat`). On the Windows PC the full split took 24 s and the targeted split 4 s, and the targeted split's four tables match the full split's byte for byte.
 - `shader_split.py` found 1,112 unique shaders: 734 pixel, 161 vertex, 215 compute and 2 geometry. By group, 918 are `engine` and 194 are `data`. All 161 vertex shaders are single-stage programs paired with one cover pixel shader (`3b64edce246f26e2`).
 
+## RP6 verification on the PR build
+
+On the Retroid Pocket 6 (Qualcomm QCS8550, Android 13, 11.0 GiB OS-visible RAM), [PR #3344](https://github.com/igawa6/peanuts-native/pull/3344) prepared and ran both versions from commit `ef129fd2` with PurpleVK 26.3.0-devel (git-62ac221a33). Each version reached the crops from a fresh save during the 115-second smoke route, with no crash and a 60.0 FPS median in the host frame-pacing samples.
+
+- 1.0.0, main build `4c36bd67effc6f7a51f6fb85715c60b6`, last sampled frame 6,828.
+- 1.3.1, main build `8a367b36955ba1c7dd93e8ee25a161b7`, last sampled frame 6,822.
+
 ## Open
 
 - The system driver ran only short runs.
