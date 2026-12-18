@@ -152,11 +152,12 @@ class ReleaseGameCaps(unittest.TestCase):
         Astral Chain, Breath of the Wild, Metroid Dread and Tears of the Kingdom define a frame step but step by elapsed time or a clock plan"""
         got = run_harness(release())
         # PEANUTS: Paper Mario: The Thousand-Year Door defines a frame step too (its patches.py FRAME_STEP, on the release list 2026-12-01)
-        self.assertEqual(sorted(t for t, v in got.items() if v[1] == 'steps'), ['01002B00111A2000', '0100ECD018EBE000'])
+        # personal branch: plus Ocarina of Time (its patches.py FRAME_STEP)
+        self.assertEqual(sorted(t for t, v in got.items() if v[1] == 'steps'), ['01002B00111A2000', '0100ECD018EBE000', '0400486024DEC000'])
         kinds = lock_kinds()
         # PEANUTS: plus Paper Mario: The Thousand-Year Door (frame step, 2026-12-01)
         self.assertEqual(sorted(t for t in release() if columns(t, kinds)[18] == '1'),
-                         sorted(['01002B00111A2000', '01007300020FA000', '01007EF00011E000', '010093801237C000', '0100ECD018EBE000', '0100F2C0115B6000']))
+                         sorted(['01002B00111A2000', '01007300020FA000', '01007EF00011E000', '010093801237C000', '0100ECD018EBE000', '0100F2C0115B6000', '0400486024DEC000']))
 
     def test_b5_nothing_above_the_display(self):
         got = run_harness(release())
@@ -360,6 +361,7 @@ EXPECTED = {
     '0100254027E50000': ('Village in the Shade', 'target', '-', 'own', 'own', 'own', '60', '-'),
     '0100783020A1A000': ('Kynseed', 'target', '-', 'own', 'own', 'own', '60', '-'),
     '0100FBD013AB6000': ('SnowRunner', 'limit', '-', 'own,60,30', 'own,60,30', 'own,60,30', '-', '-'),
+    '0400486024DEC000': ('The Legend of Zelda: Ocarina of Time', 'limit', 'steps', 'own,60,30,20', 'own,60,30,20', 'own,60,30,20', '-', '-'),
     '0400A3A01EE4C000': ('Pokemon Pokopia', 'limit', '-', 'own,60,45,40,30,20', 'own,60,45,40,30,20', 'own,60,45,40,30,20', '-', '-'),
     # PEANUTS: five more games on the 0.1.10 release list (2026-12-01)
     '010079200D330000': ('PICROSS S3', 'target', '-', 'own', 'own', 'own', '60', '-'),

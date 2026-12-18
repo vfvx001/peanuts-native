@@ -307,6 +307,12 @@ OPTION_LEDGER = [   # (title ID, row, entry)
      'retire': "replay: an image made and uploaded for a pool slot before the first draw or dispatch that samples it, for every game, so no profile needs every registered texture made"}),
     ('0100CBF022E18000', 'DM_NBA_MYCAREER_OFFLINE', {'class': 'choice', 'what': "option_patch words that keep MyCAREER on the game's own offline code: the menu, save, build editor and save-load stops go through, and the chapter that would enter the online City plays the career's next scheduled game instead (MyCareer_PlayNextGame)",
      'why': "a player option, off by default: without a network the game refuses MyCAREER and a loaded career waits for the City's world server for good; the option trades the City, its story scenes and online rewards for an offline season"}),  # PEANUTS
+    # personal branch only: Ocarina of Time (Switch 2), restored 2026-12-18
+    ('0400486024DEC000', 'DM_OOT_MAX_RESOLUTION', {'class': 'choice', 'what': "the game's dynamic resolution controller takes its full-scale path (patches.py lichii_options)", 'why': 'a sharper 3D scene for more GPU time; off by default, the player chooses it'}),
+    ('0400486024DEC000', 'DM_OOT_TEXTURE_POOL_X2', {'class': 'choice', 'what': "the game's initial graphics allocation doubled (patches.py lichii_options)", 'why': 'room for Max resolution; off by default, the player chooses it'}),
+    ('0400486024DEC000', 'DM_OOT_FPS_UNLOCK', {'class': 'choice', 'what': 'the game update steps by elapsed guest time instead of its integer frame rate (patches.py lichii_options)', 'why': 'game speed holds when the frame rate changes; off by default, the player chooses it'}),
+    ('0400486024DEC000', 'DM_VK_OQ_SPLIT_PASS', {'class': 'repair', 'what': 'occlusion queries split out of the draw pass on the Vulkan replay', 'why': "on Qualcomm's driver cave walls and rocks on Death Mountain Trail vanish without it (README, cave geometry); off by default, it costs GPU time on some phones",
+     'retire': "replay: occlusion queries inside a pass report correctly on Qualcomm's driver for every game; the option row goes then"}),
 ]
 _TSB_CHECK = ("a check, not a fix and no repair: the rewriter's Unity 2018 ThreadedStreamBuffer rule makes the load-acquires for every Unity 2018 module (patch_nso.py unity_tsb_sites), "
               "and the profile's `rule unity_tsb <count>` row only makes a rewrite where it changes fewer loads than the cut rows it listed until 2026-12-07 a [RED] line")
@@ -356,6 +362,13 @@ PATCH_LEDGER = [   # (title ID, the BINDING entry's 'what', entry {'class', 'why
     ('0100ECD018EBE000', 'frame step floor 2 → 1 vsync, and its frame step', {'class': 'enhance', 'why': '60 fps: the console runs it at 30'}),
     ('0100F2C0115B6000', '60 fps frame step and render scale', {'class': 'enhance', 'why': '60 fps and a render scale choice'}),
     ('0400A3A01EE4C000', 'Pokopia camera aspect hooks in main v2.0.1', {'class': 'enhance', 'why': "a wider view for a handheld screen (opt-in, DM_PKP_ASPECT), not a repair; personal branch only"}),
+    ('0400486024DEC000', 'camera aspect: the 3D cameras follow the picture shape (Game settings > Aspect ratio)', {'class': 'enhance', 'why': 'a picture of another shape than 16:9 (opt-in, DM_VK_PICTURE_ASPECT), not a repair; personal branch only'}),
+    ('0400486024DEC000', 'Max Resolution: optional full-scale dynamic resolution path', {'class': 'enhance', 'why': 'a sharper 3D scene, the player option DM_OOT_MAX_RESOLUTION; personal branch only'}),
+    ('0400486024DEC000', 'Texture Pool x2: optional larger initial graphics allocation', {'class': 'enhance', 'why': 'room for full-scale rendering, the player option DM_OOT_TEXTURE_POOL_X2; personal branch only'}),
+    ('0400486024DEC000', 'FPS Unlock: optional elapsed-time update step', {'class': 'enhance', 'why': 'game speed follows real time, the player option DM_OOT_FPS_UNLOCK; personal branch only'}),
+    ('0400486024DEC000', "frame step: the frame-rate controller's interval and fps from the host", {'class': 'enhance', 'why': "the host's frame rate choice drives the game's own 30/60 fps modes; personal branch only"}),
+    ('0400486024DEC000', 'movie player: the plain player instead of the NDVE-enhanced one', {'class': 'repair', 'why': 'the NDVE tensor network costs 47.5 ms of GPU a movie frame on the translated shaders; personal branch only',
+     'retire': 'translator: LDSM / MOVM / HMMA chains kept in matrices, so the enhanced player runs within a frame; the cut goes then'}),
     ('0100FF500E34A000', 'party follow above 30 fps: arrive speed-cut cap', {'class': 'enhance', 'why': 'party members follow at 60 fps as they do at 30: the console runs it at 30'}),
 ]
 

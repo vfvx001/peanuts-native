@@ -1,0 +1,13 @@
+format	1
+# The Legend of Zelda: Ocarina of Time (0400486024DEC000), personal branch only: v131072 main. cut: the movie player takes the plain player, not the NDVE tensor network (47.5 ms of GPU
+# a movie frame). obs: the camera aspect gates (OBS_OOT_WIDE 31, dm/host/android/oot_wide.c), register in parameter bits 8-12, kind in bits 13 up; the callback changes nothing unless
+# DM_VK_PICTURE_ASPECT names a shape other than 16:9. Offsets: Hookshot nx2/oot_wide.py (GPL-3.0, NotRexed), after NX2navi patches-v111.txt (Ivan0xFF, MIT) and Jbuck7's GameBanana mod 737495.
+cut	e0f3ccfaf50065ae4ea01eb5aeb13b1a	0x3b5f524	28010034	09000014	movie player: cbz w8 → b main+0x3b5f548 (the plain player, without the NDVE tensor network)
+obs	e0f3ccfaf50065ae4ea01eb5aeb13b1a	0x4c5340	0x141f	f9400108	camera update, after it stored the camera aspect at +0xb0 (ldr x8,[x8]); x20 the projection
+obs	e0f3ccfaf50065ae4ea01eb5aeb13b1a	0x3485cc0	0x1f	2d558400	sead PerspectiveProjection matrix update (ldp s0,s1,[x0,#0xac]); x0 the projection
+obs	e0f3ccfaf50065ae4ea01eb5aeb13b1a	0x4f1e8	0x151f	2d558ea0	inlined projection update (ldp s0,s3,[x21,#0xac]); x21 the projection
+obs	e0f3ccfaf50065ae4ea01eb5aeb13b1a	0x23b9a8	0x1f	2d558c00	inlined projection update (ldp s0,s3,[x0,#0xac]); x0 the projection
+obs	e0f3ccfaf50065ae4ea01eb5aeb13b1a	0x33b82c	0x21f	2d558440	inlined projection update (ldp s0,s1,[x2,#0xac]); x2 the projection
+obs	e0f3ccfaf50065ae4ea01eb5aeb13b1a	0x774368	0x201f	ad401041	UI canvas matrix product (ldp q1,q4,[x2], the projection rows; x0 the canvas, x2 pointed at a scaled copy for the full-screen UI projection)
+obs	e0f3ccfaf50065ae4ea01eb5aeb13b1a	0x3b5c758	0x5d1f	a941a269	movie layer draw, after its viewport struct at x29-0x28 is built (ldp x9,x8,[x19,#0x18]); the viewport pulled into the middle 16:9
+obs	e0f3ccfaf50065ae4ea01eb5aeb13b1a	0x284824	0x601f	f9400108	save picture: the viewport helper's SetViewport call (ldr x8,[x8]; x1..x4 = x, y, w, h); the middle 16:9 fills the texture
